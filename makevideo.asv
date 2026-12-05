@@ -1,0 +1,44 @@
+clear;
+clc;
+% Makes the output videos for the following 4 sequences 
+
+% Intializing the paths for each of the sequences
+dirstrings = ['DataSets/AShipDeck', 'DataSets/AAnts', 'DataSets/ADeerBackyard', 'Datasets/AVirat'];
+
+% Create 4 panel frames for each video 
+for i = 1:length(dirstrings)
+    % get frame number information for each sequence
+    maxframenum = numel(dir(fullfile(dirstrings(i), 'f*.jpg')))
+
+    % run 4 panel function for each frame in each video
+    % lambda = 0.1, alpha = 0.05, gamma = 0.1
+    proj3main(dirstrings(i), maxframenum, 0.1, 0.05, 0.1)
+
+    % Create video for each sequence
+    files = dir(fullfile(dirstring(i), 'out*.png'));
+    
+    [~, idx] = sort({files.name});
+    files = files(idx);
+
+    videoName = extractAfter(dirstrings(i), "/") + ".mp4"
+    
+    v = VideoWriter('AShipDeck.mp4', 'MPEG-4');
+    
+    v.FrameRate = 30;
+    v.Quality = 100;
+    
+    open(v);
+    
+    for t = 1:length(files)
+    
+        I = imread(fullfile(dirstring, files(t).name));
+    
+        writeVideo(v, I);
+    
+    end
+    
+    close(v);
+
+end
+
+disp('Video successfully created!');
